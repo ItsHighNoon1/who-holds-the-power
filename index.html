@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>power</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js"></script>
+  </head>
+  <body>
+    <svg class="hide">
+      <filter id="noiseFilter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="turbulence">
+          <animate attributeName="seed" from="0" to="1000" dur="1s" repeatCount="indefinite"></animate>
+        </feTurbulence>
+        <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+    </svg>
+    <div id="menu">
+      <h1>WHO HOLDS THE POWER?</h1>
+      <button id="start-game" class="holo">START</button>
+      <button id="credits-button" class="holo holo-button">CREDITS</button>
+    </div>
+    <div id="dialogue" class="inactive-screen">
+      <p id="dialogue-text"></p>
+    </div>
+    <div id="game" class="inactive-screen">
+      <div class="main-container">
+        <div id="twitter" class="holo"></div>
+        <div class="prefer-top">
+          <div id="policy" class="holo hide">
+            <h1 id="policy-name"></h1>
+            <div id="policy-desc">
+            </div>
+            <div id="buttons-container">
+              <div class="max-child">
+                <button id="accept" class="holo">ACCEPT</button>
+              </div>
+              <div class="max-child">
+                <button id="reject" class="holo">REJECT</button>
+              </div>
+            </div>
+          </div>
+          <div class="holo flex-horiz">
+            <p id="strikes"></p>
+            <p id="date">Month 0, Year 1</p>
+          </div>
+        </div>
+        <div class="holo meter-container">
+          <p class="align-right meter">CAPITAL:</p>
+          <p id="capital-meter" class="meter-safe">||||||||||||||||||||||||</p>
+          <p class="meter-marker"></p>
+          <p class="meter-marker"><span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|</p>
+          <p class="align-right meter">STABILITY:</p>
+          <p id="stability-meter" class="meter-safe">||||||||||||||||||||||||</p>
+          <p class="meter-marker"></p>
+          <p class="meter-marker"><span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|</p>
+          <p class="align-right meter">SECURITY:</p>
+          <p id="security-meter" class="meter-safe">||||||||||||||||||||||||</p>
+          <p class="meter-marker"></p>
+          <p class="meter-marker"><span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|</p>
+          <p class="align-right meter">CRIME:</p>
+          <p id="crime-meter" class="meter-safe">||||||||||||||||||||||||</p>
+          <p class="meter-marker"></p>
+          <p class="meter-marker"><span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|<span class="black">|||||||</span>|</p>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div id="credits" class="inactive-screen">
+      <h1>CREDITS</h1>
+      <div class="horiz-grid-2">
+        <div class="credit">
+          <h1>Programming, Graphics</h1>
+          <p>ItsHighNoon</p>
+        </div>
+        <div class="credit">
+          <h1>Concept, Design, Writing</h1>
+          <p>Brandork</p>
+        </div>
+      </div>
+      <div class="horiz-grid-3">
+        <div class="credit">
+          <h1>Testing</h1>
+          <p>jazz</p>
+        </div>
+        <div class="credit">
+          <h1>Testing</h1>
+          <p>TheServerSheep</p>
+        </div>
+        <div class="credit">
+          <h1>Testing</h1>
+          <p>MistyCloud</p>
+        </div>
+      </div>
+      <div class="flex-horiz">
+        <div class="credit">
+          <h1>Sound</h1>
+          <p>CC0 sounds from <a href="https://freesound.org/" target="_blank">freesound.org</a></p>
+        </div>
+        <div class="credit">
+          <h1>Music</h1>
+          <p>"When The Smoke Clears" from <a href="https://www.youtube.com/audiolibrary" target="_blank">YouTube audio library</a></p>
+        </div>
+      </div>
+      <button id="credits-back" class="holo holo-button">BACK</button>
+    </div>
+  </body>
+</html>
